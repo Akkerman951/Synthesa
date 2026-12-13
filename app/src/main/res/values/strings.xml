@@ -1,4 +1,5 @@
 <resources>
-    <string name="app_name">ThreeScreensTaskByMark</string>
+    <string name="app_name">Synthesa</string>
+    <string name="brand_header">Synthesa  ◇</string>
     <string name="remember_me">Remember me</string>
 </resources>

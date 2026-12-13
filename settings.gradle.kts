@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ThreeScreensTaskByMark"
+rootProject.name = "Synthesa"
 include(":app")
