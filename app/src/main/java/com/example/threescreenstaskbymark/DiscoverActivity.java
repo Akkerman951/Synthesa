@@ -1,5 +1,6 @@
 package com.example.threescreenstaskbymark;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -17,27 +18,10 @@ public class DiscoverActivity extends MainActivity {
         super.onCreate(savedInstanceState);
         setScreenContent(R.layout.activity_discover, DESTINATION_DISCOVER);
 
-        featuredContent = createFeaturedContent();
+        findViewById(R.id.search_input).setOnClickListener(v ->
+                startActivity(new Intent(this, ContentListActivity.class)));
+        featuredContent = SampleCollection.createFeaturedContent();
         bindFeaturedCard();
-    }
-
-    private Content createFeaturedContent() {
-        return new Content(
-                "Nirvana",
-                "Nirvana",
-                Content.CATEGORY_MUSIC,
-                "Rock · Grunge",
-                "Melancholy",
-                "United States",
-                24,
-                9,
-                1991,
-                9.8,
-                true,
-                true,
-                "Raw emotional energy and iconic grunge sound that defined an era.",
-                "Matches your Dark (87%) and Melancholy (92%) profile — shares themes of isolation and inner conflict with Donnie Darko."
-        );
     }
 
     private void bindFeaturedCard() {

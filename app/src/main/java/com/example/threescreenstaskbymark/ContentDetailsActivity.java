@@ -24,6 +24,7 @@ public class ContentDetailsActivity extends AppCompatActivity {
 
     private ActivityContentDetailsBinding binding;
     private Content content;
+    private CollectionStore collectionStore;
 
     /**
      * Builds an Intent to open {@link ContentDetailsActivity} for the given {@link Content}.
@@ -43,6 +44,8 @@ public class ContentDetailsActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         content = extractContentFromIntent();
+        collectionStore = new CollectionStore(this);
+        collectionStore.load(content);
         bindContent();
         setupNavigationAndActions();
     }
@@ -118,11 +121,13 @@ public class ContentDetailsActivity extends AppCompatActivity {
 
         binding.btnFavorite.setOnClickListener(v -> {
             content.setFavorite(!content.isFavorite());
+            collectionStore.saveFavorite(content);
             updateFavoriteUi();
         });
 
         binding.tvCompleted.setOnClickListener(v -> {
             content.setCompleted(!content.isCompleted());
+            collectionStore.saveCompleted(content);
             updateCompletedUi();
         });
     }
@@ -139,10 +144,10 @@ public class ContentDetailsActivity extends AppCompatActivity {
 
     private void updateCompletedUi() {
         if (content.isCompleted()) {
-            binding.tvCompleted.setText("✓ Completed");
+            binding.tvCompleted.setText(R.string.collection_completed);
             binding.tvCompleted.setTextColor(getColor(R.color.white));
         } else {
-            binding.tvCompleted.setText("Not Completed");
+            binding.tvCompleted.setText(R.string.collection_mark_completed);
             binding.tvCompleted.setTextColor(getColor(R.color.text_secondary));
         }
     }

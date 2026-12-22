@@ -18,6 +18,7 @@
             android:scaleType="centerCrop" />
 
         <TextView
+            android:id="@+id/media_favorite"
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:layout_gravity="top|end"
@@ -30,6 +31,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:id="@+id/media_title"
         android:layout_marginTop="7dp"
         android:text="Media title"
         android:textColor="@color/white"
@@ -45,13 +47,13 @@
             android:layout_width="23dp"
             android:layout_height="23dp"
             android:contentDescription="@null"
-            android:level="9500"
+            android:id="@+id/media_star"
             android:src="@drawable/star_vertical_rating" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text=" 9.5"
+            android:id="@+id/media_rating"
             android:textColor="@color/white"
             android:textSize="13sp" />
     </LinearLayout>

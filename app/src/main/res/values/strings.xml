@@ -2,4 +2,13 @@
     <string name="app_name">Synthesa</string>
     <string name="brand_header">Synthesa  ◇</string>
     <string name="remember_me">Remember me</string>
+    <string name="discover_search">⌕   Search music, movies, series...</string>
+    <string name="content_list_title">Search</string>
+    <string name="search_hint">Search by title or creator</string>
+    <string name="no_results">No matches found</string>
+    <string name="content_list_rating">★ %1$.1f/10</string>
+    <string name="collection_completed">✓ Completed</string>
+    <string name="collection_mark_completed">Mark as completed</string>
+    <string name="collection_empty">No completed titles yet. Mark your first one as completed!</string>
+    <string name="collection_filter_empty">No completed titles in this category.</string>
 </resources>
