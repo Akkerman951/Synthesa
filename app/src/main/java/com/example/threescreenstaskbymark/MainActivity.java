@@ -2,6 +2,7 @@ package com.example.threescreenstaskbymark;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,16 +28,18 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    protected final void setScreenContent(int layoutResId, int selectedDestination) {
+    protected final View setScreenContent(int layoutResId, int selectedDestination) {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        getLayoutInflater().inflate(layoutResId, binding.screenContainer, true);
+        View screen = getLayoutInflater().inflate(layoutResId, binding.screenContainer, false);
+        binding.screenContainer.addView(screen);
 
         binding.navDiscover.setOnClickListener(v -> navigateTo(DiscoverActivity.class));
         binding.navTaste.setOnClickListener(v -> navigateTo(MyTasteActivity.class));
         binding.navCollection.setOnClickListener(v -> navigateTo(MyCollectionActivity.class));
 
         updateNavigation(selectedDestination);
+        return screen;
     }
 
     private void navigateTo(Class<? extends MainActivity> destinationClass) {
